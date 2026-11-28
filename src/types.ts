@@ -3,6 +3,8 @@ export type ValidationFieldError = {
 	message: string;
 };
 
+export type Page = { page: number };
+
 export type Role = {
 	id: number;
 	name: string;
@@ -13,8 +15,8 @@ export type User = {
 	name: string;
 	username: string;
 	email: string;
-	phone?: string | null;
 	password: string;
+	phone?: string | null;
 	bio?: string | null;
 	avatar?: string | null;
 	isActive: boolean;
@@ -24,6 +26,21 @@ export type User = {
 	updatedAt: Date | string;
 };
 
+export type PublicUser = Pick<
+	User,
+	| 'id'
+	| 'name'
+	| 'username'
+	| 'email'
+	| 'phone'
+	| 'bio'
+	| 'avatar'
+	| 'isActive'
+	| 'emailVerifiedAt'
+	| 'roleId'
+	| 'createdAt'
+	| 'updatedAt'
+>;
 export type ArtistProfile = {
 	id: number;
 	userId: number;
